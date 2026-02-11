@@ -1,0 +1,37 @@
+# .htaccess
+
+Options -Indexes
+
+# Force HTTPS in production (disabled for development)
+
+RewriteEngine On
+
+# RewriteCond %{HTTPS} off
+
+# RewriteRule ^(.\*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# Protect sensitive files
+
+<FilesMatch "\.(env|log|ini|config|sql)$">
+Order allow,deny
+Deny from all
+</FilesMatch>
+
+# Protect directories
+
+RedirectMatch 404 /\.git
+RedirectMatch 404 /vendor
+RedirectMatch 404 /node_modules
+
+# Security headers
+
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set X-XSS-Protection "1; mode=block"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+# Cache control for static files
+
+<FilesMatch "\.(css|js|jpg|jpeg|png|gif|ico)$">
+Header set Cache-Control "max-age=2592000, public"
+</FilesMatch>
